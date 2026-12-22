@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Aurora C# 3.3.1 and AuroraPatch both target .NET Framework 4.8. -->
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>StabilisedHalfLinks</AssemblyName>
+    <RootNamespace>StabilisedHalfLinksMod</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <Platforms>AnyCPU</Platforms>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>1.0.0</Version>
+    <Description>Galactic map: jump point links stabilised at one end are drawn half orange (Aurora C# 3.3.1)</Description>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+
+    <!-- Folder containing Aurora.exe, AuroraPatch.exe and 0Harmony.dll:
+           dotnet build -c Release -p:AuroraRoot="C:\Games\Aurora" -->
+    <AuroraRoot Condition="'$(AuroraRoot)' == ''">$(MSBuildProjectDirectory)\..\..</AuroraRoot>
+  </PropertyGroup>
+
+  <Target Name="CheckAuroraRoot" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(AuroraRoot)\Aurora.exe')"
+           Text="Aurora.exe not found under AuroraRoot='$(AuroraRoot)'. Pass the correct folder, e.g. -p:AuroraRoot=&quot;C:\Games\Aurora&quot;" />
+    <Error Condition="!Exists('$(AuroraRoot)\AuroraPatch.exe')"
+           Text="AuroraPatch.exe not found under AuroraRoot='$(AuroraRoot)'." />
+    <Error Condition="!Exists('$(AuroraRoot)\0Harmony.dll')"
+           Text="0Harmony.dll not found under AuroraRoot='$(AuroraRoot)'." />
+  </Target>
+
+  <ItemGroup>
+    <!-- Private=false: nothing is copied into the patch folder (a duplicate 0Harmony.dll
+         there would be loaded twice). -->
+    <Reference Include="Aurora">
+      <HintPath>$(AuroraRoot)\Aurora.exe</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AuroraPatch">
+      <HintPath>$(AuroraRoot)\AuroraPatch.exe</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(AuroraRoot)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+
+  <Target Name="DeployToPatchesFolder" AfterTargets="Build">
+    <PropertyGroup>
+      <PatchDeployDir>$(AuroraRoot)\Patches\StabilisedHalfLinks</PatchDeployDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(PatchDeployDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PatchDeployDir)" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) -> $(PatchDeployDir)" />
+  </Target>
+
+</Project>
