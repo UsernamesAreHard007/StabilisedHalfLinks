@@ -1,3 +1,4 @@
+<img width="1574" height="795" alt="Screenshot 2026-12-22 013517" src="https://github.com/user-attachments/assets/ac59ee61-4abc-433d-9319-8fbd2273c5fb" />
 # StabilisedHalfLinks (AuroraPatch mod)
 
 **Targets Aurora C# 3.3.1.** (Finds both galactic map link painters structurally via IL scanning rather than by obfuscated name alone, and fails closed if the expected `DrawLine` call is not found.)
@@ -12,6 +13,9 @@ On both the **2D and 3D galactic maps**, any jump point link that has a jump gat
 | Military-restricted link | Keeps its restricted colour (no orange half) |
 
 On the 3D galactic map, the half-stabilised colouring only appears when **Show Stabilised Links** is ticked, matching vanilla behaviour for fully stabilised links.
+
+<img width="1574" height="795" alt="Screenshot 2026-12-22 013517" src="https://github.com/user-attachments/assets/b89d6b41-6ad6-444e-93f3-14aa3f17b6bb" />
+
 
 > [!CAUTION]
 > **Do not report bugs on a modded save file.** Never submit bug reports to the Aurora developer using a save file created or played with this (or any other) mod installed.
